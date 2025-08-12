@@ -3,7 +3,7 @@ import ProjectList from "../components/ProjectList";
 import { allProjects } from "../../../data/projects/Index";
 import type { PersonalProject } from "../../../types/PersonalProjectDetails";
 
-const projectIds = ["p-001", "p-002", "p-003"]; // Add more IDs as needed
+const projectIds = ["p-001", "p-002", "p-003", "r-001"]; // Add more IDs as needed
 
 const WorkIndex: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string | null>("all");
@@ -16,10 +16,13 @@ const WorkIndex: React.FC = () => {
   // Get all matching projects
   const allSelectedProjects = projectIds
     .map((id) => {
-      const project = Object.values(allProjects).find((p) => p.id === id) as PersonalProject | undefined;
+      const project = Object.values(allProjects).find((p) => p.id === id) as
+        | PersonalProject
+        | undefined;
       if (!project) return null;
 
-      const { title, type, associatedWithCompany, stack, shortDescription } = project;
+      const { title, type, associatedWithCompany, stack, shortDescription } =
+        project;
 
       return {
         id,
@@ -37,6 +40,8 @@ const WorkIndex: React.FC = () => {
     selectedType === "all"
       ? allSelectedProjects
       : allSelectedProjects.filter((project) => project.type === selectedType);
+
+  console.log(allProjects);
 
   return (
     <div className="md:h-screen flex flex-col md:flex-row gap-10 px-4 md:p-10">
@@ -65,7 +70,8 @@ const WorkIndex: React.FC = () => {
           </div>
 
           <p className="text-sm text-[var(--color-text-soft)] mt-2">
-            Explore my personal and professional projects, showcasing skills in full-stack development, design, and modern web tools.
+            Explore my personal and professional projects, showcasing skills in
+            full-stack development, design, and modern web tools.
           </p>
         </div>
       </div>
