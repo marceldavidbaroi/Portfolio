@@ -1,4 +1,5 @@
 import type { ThesisDetails } from "../../../types/ResearchDetails";
+
 const research: ThesisDetails = {
   id: "r-001",
   title:
@@ -58,13 +59,17 @@ const research: ThesisDetails = {
     "Gathering sufficient data for a successful final study [22].",
     "Handling the subtle complexities of the consonant characters in the dataset [94].",
   ],
-  lessonsLearned: [],
-  skillsGained: [],
-  images: [
-    "Image of Custom CNN Architecture",
-    "Image of DenseNet-121 Architecture",
-    "Image of LeNet Architecture",
+  lessonsLearned: [
+    "Importance of extensive data preprocessing to improve model accuracy.",
+    "CNN architectures can significantly outperform traditional ML models for image recognition tasks.",
+    "Challenges in recognizing complex consonants highlight the need for specialized model tuning.",
   ],
+  skillsGained: [
+    "Deep understanding of convolutional neural networks and their architectures.",
+    "Practical experience with DenseNet, LeNet, and other CNN models.",
+    "Hands-on skills in data preprocessing and model evaluation techniques.",
+  ],
+  images: [],
   createdAt: undefined,
   updatedAt: undefined,
   github: undefined,
