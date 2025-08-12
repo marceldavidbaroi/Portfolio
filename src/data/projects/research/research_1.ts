@@ -1,5 +1,4 @@
 import type { ThesisDetails } from "../../../types/ResearchDetails";
-
 const research: ThesisDetails = {
   id: "r-001",
   title:
@@ -19,7 +18,7 @@ const research: ThesisDetails = {
   associatedWithCompany: false,
 
   abstract:
-    "The presented work explores the Ekush dataset for recognizing Bengali handwritten characters [14]. It involves exploring three CNN models and 13 ML models for comparative analysis [15] to improve the Bangla Handwritten Recognition (BHR) system [21]. The study aims to analyze the suitability of the Ekush dataset for training CNN models [29], implement CNN architectures for Bangla character recognition [30], and compare the performance with existing approaches [32]. The project is a contribution to the development of robust and efficient BHR systems for various applications like document image analysis and online education [33].",
+    "The presented work explores the Ekush dataset for recognizing Bengali handwritten characters. It involves exploring three CNN models and 13 ML models for comparative analysis to improve the Bangla Handwritten Recognition (BHR) system. The study aims to analyze the suitability of the Ekush dataset for training CNN models, implement CNN architectures for Bangla character recognition, and compare the performance with existing approaches. The project is a contribution to the development of robust and efficient BHR systems for various applications like document image analysis and online education.",
 
   researchArea: "Machine Learning",
   keywords: [
@@ -43,21 +42,21 @@ const research: ThesisDetails = {
   contributors: [
     {
       description:
-        "Analyzed the character section of the Ekush dataset [58], experimented with more than 16 different models [58], and concluded the best possible algorithm for the dataset [58].",
+        "Analyzed the character section of the Ekush dataset, experimented with more than 16 different models, and concluded the best possible algorithm for the dataset.",
       technologiesUsed: ["CNN", "ML models"],
       significance:
         "Analyzed and experimented with multiple models to find the most accurate one for the dataset.",
     },
   ],
   methodology:
-    "The methodology involved several steps: starting with an image dataset [65], preprocessing the images (resizing and filtering) [70, 71], building the model architecture [67], splitting the data for training and testing [76], and finally analyzing the results to predict performance and choose the best model [73, 74, 75].",
+    "The methodology involved several steps: starting with an image dataset, preprocessing the images (resizing and filtering), building the model architecture, splitting the data for training and testing, and finally analyzing the results to predict performance and choose the best model.",
   resultsSummary:
-    "Out of more than sixteen models explored, DenseNet was the most accurate [91, 92], achieving 97.93% accuracy for vowels and 95.99% for consonants [92]. The SVM model was the top performer among traditional machine learning models, with accuracies of 88.14% for vowels and 78.77% for consonants [93]. A consistent pattern was observed where all models performed better on vowels than on consonants, finding the consonant complexities more difficult [94].",
+    "Out of more than sixteen models explored, DenseNet was the most accurate, achieving 97.93% accuracy for vowels and 95.99% for consonants. The SVM model was the top performer among traditional machine learning models, with accuracies of 88.14% for vowels and 78.77% for consonants. A consistent pattern was observed where all models performed better on vowels than on consonants, finding the consonant complexities more difficult.",
   conclusion:
-    "The exploration of the Ekush dataset and training of over sixteen models revealed DenseNet as the superior performer for both vowel and consonant recognition [91, 92]. SVM was the top traditional machine learning model [93]. A key finding was the consistent difficulty models had with consonants compared to vowels, which invites more research and opens up possibilities [94, 95].",
+    "The exploration of the Ekush dataset and training of over sixteen models revealed DenseNet as the superior performer for both vowel and consonant recognition. SVM was the top traditional machine learning model. A key finding was the consistent difficulty models had with consonants compared to vowels, which invites more research and opens up possibilities.",
   challengesFaced: [
-    "Gathering sufficient data for a successful final study [22].",
-    "Handling the subtle complexities of the consonant characters in the dataset [94].",
+    "Gathering sufficient data for a successful final study.",
+    "Handling the subtle complexities of the consonant characters in the dataset.",
   ],
   lessonsLearned: [
     "Importance of extensive data preprocessing to improve model accuracy.",
