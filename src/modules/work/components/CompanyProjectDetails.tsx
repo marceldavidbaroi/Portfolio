@@ -74,7 +74,9 @@ const icons = {
   ),
 };
 
-const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project }) => {
+const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({
+  project,
+}) => {
   const [scrolled, setScrolled] = useState(false);
   const [modalImage, setModalImage] = useState<string | null>(null);
 
@@ -90,26 +92,49 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
     <>
       {/* Banner */}
       <div
-        className={`fixed top-0 left-0 w-full h-screen z-40 flex items-center justify-center transition-all duration-700 ease-in-out overflow-y-auto
-          ${scrolled ? "opacity-0 scale-95 -translate-y-10 pointer-events-none" : "opacity-100 scale-100"}
-        `}
+        className={`fixed top-0 left-0 w-full h-screen z-40 flex flex-col justify-end items-center transition-all duration-700 ease-in-out overflow-y-auto
+    ${
+      scrolled
+        ? "opacity-0 scale-95 -translate-y-10 pointer-events-none"
+        : "opacity-100 scale-100"
+    }
+  `}
         style={{
           backgroundColor: "var(--color-bg)",
           color: "var(--color-text-dark)",
+          paddingLeft: "1rem",
+          paddingRight: "1rem",
         }}
       >
-        <h1 className="text-5xl sm:text-6xl md:text-8xl font-extrabold tracking-wide mb-40 text-center">
+        <h1
+          className="
+      font-extrabold tracking-wide mb-40 text-center
+      max-w-6xl w-full break-words leading-tight
+      text-[10vw] sm:text-[8vw] md:text-[6vw] lg:text-[5vw] xl:text-[4vw]
+    "
+        >
           {project.title}
         </h1>
       </div>
 
       {/* Main Content */}
-      <div className="max-w-5xl mx-auto px-6 pt-[100vh] pb-20 space-y-12" style={{ backgroundColor: "var(--color-bg)", color: "var(--color-text-dark)" }}>
+      <div
+        className="max-w-5xl mx-auto px-6 pt-[100vh] pb-20 space-y-12"
+        style={{
+          backgroundColor: "var(--color-bg)",
+          color: "var(--color-text-dark)",
+        }}
+      >
         {/* Links */}
         <section className="flex flex-wrap items-center gap-6 text-[var(--color-text-soft)] font-semibold">
           {icons.link}
           {project.github && (
-            <a href={project.github} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-[var(--color-accent-2)]">
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:underline hover:text-[var(--color-accent-2)]"
+            >
               GitHub
             </a>
           )}
@@ -128,8 +153,12 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
 
         {/* Overview */}
         <section className="space-y-4 border-b border-[var(--color-text-soft)] pb-4">
-          <h2 className="text-3xl font-semibold flex items-center">{icons.overview} Project Overview</h2>
-          <p className="text-lg text-[var(--color-text-soft)]">{project.longDescription}</p>
+          <h2 className="text-3xl font-semibold flex items-center">
+            {icons.overview} Project Overview
+          </h2>
+          <p className="text-lg text-[var(--color-text-soft)]">
+            {project.longDescription}
+          </p>
         </section>
 
         {/* Responsibilities */}
@@ -138,22 +167,36 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
             {icons.responsibility} Responsibilities
           </h3>
           <ul className="list-disc list-inside space-y-2 text-[var(--color-text-soft)]">
-            {project.responsibilities.map((r, i) => <li key={i}>{r}</li>)}
+            {project.responsibilities.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
           </ul>
         </section>
 
         {/* Contributions */}
         <section>
-          <h3 className="text-2xl font-semibold mb-4 border-b pb-2 border-[var(--color-text-soft)]">Detailed Contributions</h3>
+          <h3 className="text-2xl font-semibold mb-4 border-b pb-2 border-[var(--color-text-soft)]">
+            Detailed Contributions
+          </h3>
           <div className="space-y-6">
             {project.contributions.map((contrib, idx) => (
-              <div key={idx} className="p-4 rounded-lg shadow border border-gray-300 bg-[var(--color-bg)]">
-                <h4 className="font-semibold text-xl mb-1">{contrib.responsibility}</h4>
-                <p className="text-[var(--color-text-soft)] mb-2">{contrib.description}</p>
+              <div
+                key={idx}
+                className="p-4 rounded-lg shadow border border-gray-300 bg-[var(--color-bg)]"
+              >
+                <h4 className="font-semibold text-xl mb-1">
+                  {contrib.responsibility}
+                </h4>
+                <p className="text-[var(--color-text-soft)] mb-2">
+                  {contrib.description}
+                </p>
                 {contrib.technologiesUsed?.length > 0 && (
                   <div className="flex flex-wrap gap-2">
                     {contrib.technologiesUsed.map((tech, i) => (
-                      <span key={i} className="px-3 py-1 rounded-full bg-gray-200 dark:bg-zinc-700 text-sm font-medium">
+                      <span
+                        key={i}
+                        className="px-4 py-1 rounded-full bg-gray-200 dark:bg-zinc-800 text-[var(--color-text-dark)] dark:text-[var(--color-accent-1)] font-semibold hover:bg-[var(--color-accent-1)] dark:hover:bg-[var(--color-accent-2)] cursor-default transition-colors"
+                      >
                         {tech}
                       </span>
                     ))}
@@ -171,7 +214,10 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
           </h3>
           <div className="flex flex-wrap gap-3">
             {project.stack.map((tech, i) => (
-              <span key={i} className="px-4 py-1 rounded-full bg-gray-200 dark:bg-zinc-800 font-semibold">
+              <span
+                key={i}
+                className="px-4 py-1 rounded-full bg-gray-200 dark:bg-zinc-800 text-[var(--color-text-dark)] dark:text-[var(--color-accent-1)] font-semibold hover:bg-[var(--color-accent-1)] dark:hover:bg-[var(--color-accent-2)] cursor-default transition-colors"
+              >
                 {tech}
               </span>
             ))}
@@ -185,7 +231,9 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
               {icons.challenge} Challenges
             </h3>
             <ul className="list-disc list-inside space-y-2 text-[var(--color-text-soft)]">
-              {project.challengesFaced.map((c, i) => <li key={i}>{c}</li>)}
+              {project.challengesFaced.map((c, i) => (
+                <li key={i}>{c}</li>
+              ))}
             </ul>
           </div>
 
@@ -194,7 +242,9 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
               {icons.lessons} Lessons Learned
             </h3>
             <ul className="list-disc list-inside space-y-2 text-[var(--color-text-soft)]">
-              {project.lessonsLearned.map((l, i) => <li key={i}>{l}</li>)}
+              {project.lessonsLearned.map((l, i) => (
+                <li key={i}>{l}</li>
+              ))}
             </ul>
           </div>
 
@@ -203,16 +253,19 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
               {icons.skills} Skills Gained
             </h3>
             <ul className="list-disc list-inside space-y-2 text-[var(--color-text-soft)]">
-              {project.skillsGained.map((s, i) => <li key={i}>{s}</li>)}
+              {project.skillsGained.map((s, i) => (
+                <li key={i}>{s}</li>
+              ))}
             </ul>
           </div>
-
-          <div>
-            <h3 className="text-2xl font-semibold flex items-center border-b pb-2 mb-3 border-[var(--color-text-soft)]">
-              {icons.lacking} Lacking
-            </h3>
-            <p className="text-[var(--color-text-soft)]">{project.lacking}</p>
-          </div>
+          {project.futurePlan && (
+            <div>
+              <h3 className="text-2xl font-semibold flex items-center border-b pb-2 mb-3 border-[var(--color-text-soft)]">
+                {icons.lacking} Lacking
+              </h3>
+              <p className="text-[var(--color-text-soft)]">{project.lacking}</p>
+            </div>
+          )}
         </section>
 
         {/* Future Plan */}
@@ -221,7 +274,9 @@ const CompanyProjectDetails: React.FC<{ project: CompanyProject }> = ({ project 
             <h3 className="text-2xl font-semibold flex items-center border-b pb-2 mb-3 border-[var(--color-text-soft)]">
               {icons.future} Future Plan
             </h3>
-            <p className="text-[var(--color-text-soft)]">{project.futurePlan}</p>
+            <p className="text-[var(--color-text-soft)]">
+              {project.futurePlan}
+            </p>
           </section>
         )}
 

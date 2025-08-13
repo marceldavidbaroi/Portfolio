@@ -20,11 +20,11 @@ export interface CompanyProject {
   challengesFaced: string[];
   lessonsLearned: string[];
   skillsGained: string[];
-  lacking: string; // what skill or knowledge you felt was missing
+  lacking?: string; // what skill or knowledge you felt was missing
   futurePlan?: string; // optional, if there's ongoing work or improvements
   github?: string; // might not always be public
   liveLinks?: string[]; // staging/demo links, if allowed
-  year:string;
+  year: string;
   images?: string[];
   createdAt?: string; // ISO date
   updatedAt?: string; // ISO date

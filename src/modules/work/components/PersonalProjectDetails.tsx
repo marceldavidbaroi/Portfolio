@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from "react";
 
-
 import type { PersonalProject } from "../../../types/PersonalProjectDetails";
 
 // IconWrapper and individual icons
@@ -106,48 +105,49 @@ const CompanyIcon = () => (
   </IconWrapper>
 );
 
-
-
-
-const PersonalProjectDetails: React.FC<{ project: PersonalProject }> = ({ project }) => {
+const PersonalProjectDetails: React.FC<{ project: PersonalProject }> = ({
+  project,
+}) => {
   const [modalImage, setModalImage] = useState<string | null>(null);
-  
-const [scrolled, setScrolled] = useState(false);
 
-useEffect(() => {
-  const handleScroll = () => {
-    setScrolled(window.scrollY > 50); // adjust scroll trigger here
-  };
+  const [scrolled, setScrolled] = useState(false);
 
-  window.addEventListener("scroll", handleScroll);
-  return () => window.removeEventListener("scroll", handleScroll);
-}, []);
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50); // adjust scroll trigger here
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
   return (
     <>
       {/* Top Banner: fullscreen, fixed, fades out + slides up on scroll */}
-<div
-  className={`fixed top-0 left-0 w-full h-screen z-40 flex flex-col justify-end items-center transition-all duration-700 ease-in-out overflow-y-auto
+      <div
+        className={`fixed top-0 left-0 w-full h-screen z-40 flex flex-col justify-end items-center transition-all duration-700 ease-in-out overflow-y-auto
     ${
       scrolled
         ? "opacity-0 scale-95 -translate-y-10 pointer-events-none"
         : "opacity-100 scale-100"
     }
   `}
-  style={{
-    backgroundColor: "var(--color-bg)",
-    color: "var(--color-text-dark)",
-  }}
->
-<h1 className="text-5xl sm:text-5xl md:text-8xl lg:text-9xl xl:text-9xl font-extrabold tracking-wide mb-40 text-center">
-  {project.title}
-</h1>
-</div>
-
+        style={{
+          backgroundColor: "var(--color-bg)",
+          color: "var(--color-text-dark)",
+        }}
+      >
+        <h1 className="text-5xl sm:text-5xl md:text-8xl lg:text-9xl xl:text-9xl font-extrabold tracking-wide mb-40 text-center">
+          {project.title}
+        </h1>
+      </div>
 
       {/* Main content with top padding equal to viewport height */}
       <div
         className="max-w-5xl mx-auto px-6 pb-16 pt-[100vh] space-y-12"
-        style={{ color: "var(--color-text-dark)", backgroundColor: "var(--color-bg)" }}
+        style={{
+          color: "var(--color-text-dark)",
+          backgroundColor: "var(--color-bg)",
+        }}
       >
         {/* Links at top */}
         <section className="flex flex-wrap items-center gap-6 text-[var(--color-text-soft)] font-semibold">
@@ -218,7 +218,9 @@ useEffect(() => {
               <ProblemSolvedIcon />
               Problem Solved
             </h3>
-            <p className="text-[var(--color-text-soft)]">{project.problemSolved}</p>
+            <p className="text-[var(--color-text-soft)]">
+              {project.problemSolved}
+            </p>
           </div>
 
           <div>
@@ -226,7 +228,9 @@ useEffect(() => {
               <ReasonToBuildIcon />
               Reason to Build
             </h3>
-            <p className="text-[var(--color-text-soft)]">{project.reasonToBuild}</p>
+            <p className="text-[var(--color-text-soft)]">
+              {project.reasonToBuild}
+            </p>
           </div>
         </section>
 
@@ -306,7 +310,9 @@ useEffect(() => {
 
                   {/* Feature Text */}
                   <div>
-                    <h4 className="font-semibold text-xl mb-1">{feature.name}</h4>
+                    <h4 className="font-semibold text-xl mb-1">
+                      {feature.name}
+                    </h4>
                     <p className="text-[var(--color-text-soft)]">
                       {feature.description}
                     </p>
@@ -348,7 +354,9 @@ useEffect(() => {
               <FuturePlanIcon />
               Future Plan
             </h3>
-            <p className="text-[var(--color-text-soft)]">{project.futurePlan}</p>
+            <p className="text-[var(--color-text-soft)]">
+              {project.futurePlan}
+            </p>
           </div>
 
           <div>

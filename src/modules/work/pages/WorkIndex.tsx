@@ -3,7 +3,16 @@ import ProjectList from "../components/ProjectList";
 import { allProjects } from "../../../data/projects/Index";
 import type { PersonalProject } from "../../../types/PersonalProjectDetails";
 
-const projectIds = ["p-001", "p-002", "p-003", "r-001"]; // Add more IDs as needed
+const projectIds = [
+  "p-001", //windplan
+  "p-002", //uniflow
+  "p-003", //wanderlust
+  "cp-001", //brac social
+  "cp-002", //supercard
+  "cp-003", //penny perfect
+  "cp-004", //klock-in
+  "r-001",
+]; // Add more IDs as needed
 
 const WorkIndex: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string | null>("all");
