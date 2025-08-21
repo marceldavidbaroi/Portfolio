@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from "react";
-import { Outlet, Link, useLocation } from "react-router-dom";
+import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
+
+// Font Awesome
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faHome } from "@fortawesome/free-solid-svg-icons";
 
 const SunIcon = () => (
   <svg
@@ -33,7 +37,10 @@ const MoonIcon = () => (
 
 const Layout: React.FC = () => {
   const [dark, setDark] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
 
+  // Dark mode effect
   useEffect(() => {
     if (dark) {
       document.documentElement.setAttribute("data-theme", "dark");
@@ -42,7 +49,20 @@ const Layout: React.FC = () => {
     }
   }, [dark]);
 
-  const location = useLocation();
+  // Scroll to top when navigating to /home
+  useEffect(() => {
+    if (location.pathname === "/home") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }, [location.pathname]);
+
+  const handleHomeClick = () => {
+    if (location.pathname !== "/home") {
+      navigate("/home");
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <div
@@ -58,14 +78,15 @@ const Layout: React.FC = () => {
           backdropFilter: "blur(12px)",
         }}
       >
-        {/* Logo */}
+        {/* Home Logo */}
         <div className="flex items-center justify-center w-full sm:w-auto mb-2">
-          <Link
-            to="/home"
-            className="text-[var(--color-accent-1)] font-heading font-bold text-lg sm:text-xl hover:text-[var(--color-accent-2)] transition-colors mb-5"
+          <button
+            onClick={handleHomeClick}
+            className="text-[var(--color-accent-1)] hover:text-[var(--color-accent-2)] transition-colors mb-5"
+            title="Home"
           >
-            LOGO
-          </Link>
+            <FontAwesomeIcon icon={faHome} size="lg" />
+          </button>
         </div>
 
         {/* Divider */}
