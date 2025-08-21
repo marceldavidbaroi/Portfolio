@@ -115,7 +115,10 @@ const WorkSection: React.FC<WorkSectionProps> = ({
   }, []);
 
   return (
-    <section className="relative min-h-screen flex items-center px-4 sm:px-8 md:px-16 overflow-x-hidden bg-[var(--color-bg-light)]">
+    <section
+      id="work"
+      className="relative min-h-screen flex items-center px-4 sm:px-8 md:px-16 overflow-x-hidden bg-[var(--color-bg-light)]"
+    >
       {/* Background icons */}
       {backgroundIcons.map((icon, index) => {
         const pos = iconPositions[index];
