@@ -1,42 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+/* Import fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Montserrat:wght@800&family=Poppins:wght@600&display=swap");
 @import "tailwindcss";
 
 :root {
-  --font-terminal: "VT323", monospace;
+  --font-heading: "Montserrat", sans-serif;
+  --font-subtitle: "Poppins", sans-serif;
+  --font-body: "Inter", sans-serif;
 
   /* Light theme colors */
-  --color-bg: #cdc9c3;
-  --color-text-dark: #2c3858;
-  --color-text-soft: #705b4f;
-  --color-accent-1: #cf9269;
-  --color-accent-2: #cd5756;
-}
+  --color-bg: #fafafa;
+  --color-bg-light: #ffffff;
+  --color-text-dark: #1f2a44;
+  --color-text-soft: #5e4c4b;
+  --color-accent-1: #64b4ab;
+  --color-accent-2: #cb4948;
+  --color-accent-3: #be915d;
+  --color-accent-4: #e2b1a1;
+  --color-accent-5: #e0af39;
 
-/* Dark theme overrides */
-/* [data-theme="dark"] {
-  --color-bg: #1e1e1e;           
-  --color-text-dark: #33ff33;    
-  --color-text-soft: #66bb66;    
-  --color-accent-1: #66ff66;     
-  --color-accent-2: #339933;     
-} */
+  /* Adjusted glass effect for light mode */
+  --glass-bg: rgba(255, 255, 255, 0.35); /* more visible */
+  --glass-border: rgba(0, 0, 0, 0.1); /* subtle border for contrast */
+}
 
 /* Dark theme overrides */
 [data-theme="dark"] {
-  --color-bg: #1e1e1e;
-  --color-text-dark: #2ecc71;
-  --color-text-soft: #58d68d;
-  --color-accent-1: #27ae60;
-  --color-accent-2: #339933;
+  --color-bg: #111111;
+  --color-bg-light: #1c1c1c;
+  --color-text-dark: #f0f0f0;
+  --color-text-soft: #b0b0b0;
+  --color-accent-1: #64b4ab;
+  --color-accent-2: #cb4948;
+  --color-accent-3: #be915d;
+  --color-accent-4: #e2b1a1;
+  --color-accent-5: #e0af39;
+
+  --glass-bg: rgba(0, 0, 0, 0.3);
+  --glass-border: rgba(255, 255, 255, 0.15);
 }
 
-.font-terminal {
-  font-family: var(--font-terminal) !important;
-  font-weight: 400;
-  font-style: normal;
-}
-
-/* index.css or global.css */
-.scrollbar-hide::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+/* Glass effect utility */
+.bg-glass {
+  background-color: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 0.75rem;
 }
