@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { FaUser, FaBuilding, FaFlask } from "react-icons/fa"; // user, company, research
 
 interface WorkItem {
   id: string;
@@ -42,15 +43,11 @@ const ProjectList: React.FC<Props> = ({ items }) => {
 
     setFocusedIndex(closestIndex);
 
-    // Optional: snap after scroll stops
     if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
     scrollTimeout.current = setTimeout(() => {
       const targetEl = itemRefs.current[closestIndex];
       if (targetEl) {
-        targetEl.scrollIntoView({
-          behavior: "smooth",
-          block: "center",
-        });
+        targetEl.scrollIntoView({ behavior: "smooth", block: "center" });
       }
     }, 150);
   };
@@ -73,7 +70,7 @@ const ProjectList: React.FC<Props> = ({ items }) => {
   return (
     <div
       ref={containerRef}
-      className="space-y-6 px-4 py-[200px] overflow-y-auto max-h-screen scrollbar-hide"
+      className="space-y-8 px-4 py-[200px] overflow-y-auto max-h-screen scrollbar-hide"
     >
       {items.map((item, index) => (
         <Link
@@ -81,27 +78,40 @@ const ProjectList: React.FC<Props> = ({ items }) => {
           key={item.id}
           ref={(el) => (itemRefs.current[index] = el)}
           className={`
-            block px-6 py-10 border-b border-[var(--color-text-soft)]
-            transition-all duration-500 rounded-md
+            relative block p-8 rounded-3xl transition-all duration-500
             ${
               focusedIndex === index
-                ? "scale-105 shadow-xl"
-                : "scale-95 opacity-50 blur-sm"
+                ? "scale-105 shadow-2xl bg-glass border border-[var(--color-accent-2)]"
+                : "scale-95 opacity-60 hover:opacity-100 hover:shadow-lg hover:scale-100 bg-[var(--color-bg-light)]"
             }
           `}
         >
+          {/* Animated background gradient stripe */}
+          <div className="absolute inset-0 rounded-3xl bg-gradient-to-tr from-[var(--color-accent-1)] to-[var(--color-accent-5)] opacity-10 pointer-events-none animate-pulse-slow"></div>
+
           {/* Title */}
-          <h2 className="text-5xl sm:text-7xl font-bold text-[var(--color-text-dark)] mb-2">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold text-[var(--color-text-dark)] mb-3 relative z-10">
             {item.title}
           </h2>
 
-          {/* Company + Stack */}
-          <div className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--color-text-soft)] mb-1">
-            <span className="italic">{item.type}</span>
+          {/* Type + Stack */}
+          <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--color-text-soft)] mb-2 relative z-10">
+            <span className="flex items-center gap-1 italic">
+              {item.type === "personal" && (
+                <FaUser className="text-[var(--color-accent-1)]" />
+              )}
+              {item.type === "company" && (
+                <FaBuilding className="text-[var(--color-accent-2)]" />
+              )}
+              {item.type === "research" && (
+                <FaFlask className="text-[var(--color-accent-3)]" />
+              )}
+            </span>
+
             {item.stack.map((tech) => (
               <span
                 key={tech}
-                className="bg-[var(--color-text-soft)] text-[var(--color-bg)] px-1.5 py-0.5 rounded text-xs"
+                className="bg-[var(--color-accent-2)] text-white px-2 py-1 rounded text-xs"
               >
                 {tech}
               </span>
@@ -109,11 +119,23 @@ const ProjectList: React.FC<Props> = ({ items }) => {
           </div>
 
           {/* Description */}
-          <p className="text-sm text-[var(--color-text-soft)] max-w-prose transition-opacity duration-500 ease-in-out">
+          <p className="text-sm text-[var(--color-text-dark)] max-w-prose relative z-10">
             {item.shortDescription}
           </p>
         </Link>
       ))}
+
+      <style>
+        {`
+          @keyframes pulse-slow {
+            0%, 100% { opacity: 0.1; transform: scale(1); }
+            50% { opacity: 0.15; transform: scale(1.02); }
+          }
+          .animate-pulse-slow {
+            animation: pulse-slow 5s infinite ease-in-out;
+          }
+        `}
+      </style>
     </div>
   );
 };

@@ -1,38 +1,63 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import ProjectList from "../components/ProjectList";
 import { allProjects } from "../../../data/projects/Index";
 import type { PersonalProject } from "../../../types/PersonalProjectDetails";
+import {
+  FaCode,
+  FaLaptopCode,
+  FaProjectDiagram,
+  FaTools,
+} from "react-icons/fa";
+import { motion, AnimatePresence } from "framer-motion";
 
 const projectIds = [
-  "p-001", //windplan
-  "p-002", //uniflow
-  "p-003", //wanderlust
-  "cp-001", //brac social
-  "cp-002", //supercard
-  "cp-003", //penny perfect
-  "cp-004", //klock-in
+  "p-001",
+  "p-002",
+  "p-003",
+  "cp-001",
+  "cp-002",
+  "cp-003",
+  "cp-004",
   "r-001",
-]; // Add more IDs as needed
+];
 
 const WorkIndex: React.FC = () => {
   const [selectedType, setSelectedType] = useState<string | null>("all");
+  const [floatingIcons, setFloatingIcons] = useState(
+    Array.from({ length: 8 }).map(() => ({
+      top: Math.random() * 80,
+      left: Math.random() * 80,
+      rotate: Math.random() * 360,
+      icon: [FaCode, FaLaptopCode, FaProjectDiagram, FaTools][
+        Math.floor(Math.random() * 4)
+      ],
+    }))
+  );
 
-  const handleTypeSelect = (type: string | null) => {
-    console.log("Selected Type:", type);
-    setSelectedType(type);
-  };
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setFloatingIcons((icons) =>
+        icons.map((icon) => ({
+          ...icon,
+          top: Math.random() * 80,
+          left: Math.random() * 80,
+          rotate: Math.random() * 360,
+        }))
+      );
+    }, 7000);
+    return () => clearInterval(interval);
+  }, []);
 
-  // Get all matching projects
+  const handleTypeSelect = (type: string | null) => setSelectedType(type);
+
   const allSelectedProjects = projectIds
     .map((id) => {
       const project = Object.values(allProjects).find((p) => p.id === id) as
         | PersonalProject
         | undefined;
       if (!project) return null;
-
       const { title, type, associatedWithCompany, stack, shortDescription } =
         project;
-
       return {
         id,
         title,
@@ -44,57 +69,76 @@ const WorkIndex: React.FC = () => {
     })
     .filter(Boolean);
 
-  // Filter based on selectedType (if not "all")
   const filteredProjects =
     selectedType === "all"
       ? allSelectedProjects
       : allSelectedProjects.filter((project) => project.type === selectedType);
 
-  console.log(allProjects);
-
   return (
-    <div className="md:h-screen flex flex-col md:flex-row gap-10 px-4 md:p-10">
-      {/* Left Column */}
-      <div className="md:w-1/4 flex flex-col justify-end space-y-4 pb-6 pt-12 sm:pt-0">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold text-[var(--color-text-dark)]">
-            My Projects
-          </h1>
+    <div className="relative w-full min-h-screen overflow-hidden bg-[var(--color-bg-light)] px-4 md:px-6 lg:px-16">
+      {/* Floating Background Icons */}
+      {floatingIcons.map((iconData, idx) => {
+        const IconComponent = iconData.icon;
+        return (
+          <motion.div
+            key={idx}
+            className="absolute text-[4rem] sm:text-[5rem] md:text-[6rem] text-[var(--color-accent-4)] opacity-20"
+            style={{
+              top: `${iconData.top}%`,
+              left: `${iconData.left}%`,
+            }}
+            animate={{ rotate: iconData.rotate }}
+            transition={{ repeat: Infinity, duration: 10, ease: "linear" }}
+          >
+            <IconComponent />
+          </motion.div>
+        );
+      })}
 
-          {/* 👉 Button group */}
-          <div className="flex mt-4 gap-2 flex-wrap">
-            {["all", "personal", "company", "research"].map((type) => (
-              <button
-                key={type}
-                onClick={() => handleTypeSelect(type)}
-                className={`px-2  py-1 rounded text-sm border capitalize ${
-                  selectedType === type
-                    ? "bg-[var(--color-text-dark)] text-white"
-                    : "border-[var(--color-text-soft)] text-[var(--color-text-dark)]"
-                } hover:bg-[var(--color-text-dark)] hover:text-white transition`}
-              >
-                {type}
-              </button>
-            ))}
+      <div className="flex flex-col md:flex-row h-screen">
+        {/* Left Bottom Glass Info Card */}
+        <div className="md:w-1/4 flex justify-start items-end px-4 pb-6 md:pb-12 relative z-10">
+          <div className="bg-glass p-6 rounded-3xl shadow-xl w-full max-w-sm">
+            <h1 className="text-2xl md:text-3xl font-heading font-bold mb-4">
+              My Projects
+            </h1>
+
+            <div className="flex flex-wrap gap-2 mb-4">
+              {["all", "personal", "company", "research"].map((type) => (
+                <button
+                  key={type}
+                  onClick={() => handleTypeSelect(type)}
+                  className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 capitalize ${
+                    selectedType === type
+                      ? "bg-gradient-to-r from-[var(--color-accent-1)] to-[var(--color-accent-5)] text-white shadow-md"
+                      : "bg-[var(--color-bg-light)] text-[var(--color-text-dark)] border border-[var(--color-text-soft)] hover:shadow-md hover:scale-105"
+                  }`}
+                >
+                  {type}
+                </button>
+              ))}
+            </div>
+
+            <p className="text-sm text-[var(--color-text-soft)]">
+              Explore my personal and professional projects, showcasing skills
+              in full-stack development, design, and modern web tools.
+            </p>
           </div>
-
-          <p className="text-sm text-[var(--color-text-soft)] mt-2">
-            Explore my personal and professional projects, showcasing skills in
-            full-stack development, design, and modern web tools.
-          </p>
         </div>
-      </div>
 
-      {/* Right Column - Project List */}
-      <div
-        className="md:w-3/4 overflow-y-auto pr-2 md:pr-4"
-        style={{
-          scrollbarWidth: "none",
-          msOverflowStyle: "none",
-        }}
-      >
-        <div className="scrollbar-hide">
-          <ProjectList items={filteredProjects} />
+        {/* Right Column - Project List */}
+        <div className="md:w-3/4 overflow-y-auto scrollbar-hide p-6 md:p-12 relative z-10">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={selectedType} // re-animate when filter changes
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.5 }}
+            >
+              <ProjectList items={filteredProjects} />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
     </div>
