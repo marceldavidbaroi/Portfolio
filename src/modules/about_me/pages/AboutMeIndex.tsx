@@ -15,18 +15,19 @@ import ExtracurricularsSection from "../components/ExtracurricularsSection";
 import OpenSourceContributionsSection from "../components/OpenSourceContributionsSection";
 import SpeakingEventsSection from "../components/SpeakingEventsSection";
 import VolunteeringSection from "../components/VolunteeringSection";
+import PageTransition from "../../common/components/PageTransition";
 
-import {
-  faBriefcase,
-  faGraduationCap,
-  faLaptopCode,
-  faBook,
-  faUserTie,
-  faHandsHelping,
-  faMedal,
-  faChalkboardTeacher,
-  faUsers,
-} from "@fortawesome/free-solid-svg-icons";
+// import {
+//   faBriefcase,
+//   faGraduationCap,
+//   faLaptopCode,
+//   faBook,
+//   faUserTie,
+//   faHandsHelping,
+//   faMedal,
+//   faChalkboardTeacher,
+//   faUsers,
+// } from "@fortawesome/free-solid-svg-icons";
 
 import {
   faLinkedinIn,
@@ -54,115 +55,117 @@ export default function AboutMePage() {
 
   return (
     <>
-      {/* Top Banner (full screen, not overlapping) */}
-      <div className="relative w-full h-screen z-10">
-        <Banner aboutMe={aboutMe} scrolled={scrolled} />
-      </div>
-
-      {/* Main Content */}
-      <main
-        className="relative z-0 space-y-12"
-        style={{
-          color: "var(--color-text-dark)",
-          backgroundColor: "var(--color-bg)",
-        }}
-      >
-        {/* Contact Info */}
-        <div className="relative flex justify-center p-6 overflow-hidden">
-          <FloatingIcons />
-          <div className="max-w-5xl w-full">
-            <ContactSection aboutMe={aboutMe} iconMap={iconMap} />
-          </div>
+      <PageTransition>
+        {/* Top Banner (full screen, not overlapping) */}
+        <div className="relative w-full h-screen z-10">
+          <Banner aboutMe={aboutMe} scrolled={scrolled} />
         </div>
 
-        {/* Work Experience */}
-        <div className="relative flex justify-center p-6 overflow-hidden">
-          <FloatingIcons />
-          <div className="max-w-5xl w-full">
-            <WorkExperienceSection aboutMe={aboutMe} />
-          </div>
-        </div>
-
-        {/* Education */}
-        <div className="relative flex justify-center p-6 overflow-hidden">
-          <FloatingIcons />
-          <div className="max-w-5xl w-full">
-            <EducationSection aboutMe={aboutMe} />
-          </div>
-        </div>
-
-        {/* Skills, Languages, Certificates */}
-        <div className="relative flex justify-center p-6 overflow-hidden">
-          <FloatingIcons />
-          <div className="max-w-5xl w-full space-y-12">
-            <SkillsSection aboutMe={aboutMe} />
-            <LanguagesSection aboutMe={aboutMe} />
-            <CertificatesSection aboutMe={aboutMe} />
-            <InterpersonalSkillsSection aboutMe={aboutMe} />
-            <HobbiesAndInterestsSection aboutMe={aboutMe} />
-          </div>
-        </div>
-
-        {/* Extracurriculars */}
-        {aboutMe.extracurriculars?.length > 0 && (
+        {/* Main Content */}
+        <main
+          className="relative z-0 space-y-12"
+          style={{
+            color: "var(--color-text-dark)",
+            backgroundColor: "var(--color-bg)",
+          }}
+        >
+          {/* Contact Info */}
           <div className="relative flex justify-center p-6 overflow-hidden">
             <FloatingIcons />
             <div className="max-w-5xl w-full">
-              <ExtracurricularsSection aboutMe={aboutMe} />
+              <ContactSection aboutMe={aboutMe} iconMap={iconMap} />
             </div>
           </div>
-        )}
 
-        {/* Publications */}
-        {aboutMe.publications?.length > 0 && (
+          {/* Work Experience */}
           <div className="relative flex justify-center p-6 overflow-hidden">
             <FloatingIcons />
             <div className="max-w-5xl w-full">
-              <PublicationsSection aboutMe={aboutMe} />
+              <WorkExperienceSection aboutMe={aboutMe} />
             </div>
           </div>
-        )}
 
-        {/* Volunteering */}
-        {aboutMe.volunteering?.length > 0 && (
+          {/* Education */}
           <div className="relative flex justify-center p-6 overflow-hidden">
             <FloatingIcons />
             <div className="max-w-5xl w-full">
-              <VolunteeringSection aboutMe={aboutMe} />
+              <EducationSection aboutMe={aboutMe} />
             </div>
           </div>
-        )}
 
-        {/* Awards */}
-        {aboutMe.awards?.length > 0 && (
+          {/* Skills, Languages, Certificates */}
           <div className="relative flex justify-center p-6 overflow-hidden">
             <FloatingIcons />
-            <div className="max-w-5xl w-full">
-              <AwardsSction aboutMe={aboutMe} />
+            <div className="max-w-5xl w-full space-y-12">
+              <SkillsSection aboutMe={aboutMe} />
+              <LanguagesSection aboutMe={aboutMe} />
+              <CertificatesSection aboutMe={aboutMe} />
+              <InterpersonalSkillsSection aboutMe={aboutMe} />
+              <HobbiesAndInterestsSection aboutMe={aboutMe} />
             </div>
           </div>
-        )}
 
-        {/* Speaking Events */}
-        {aboutMe.speakingEvents?.length > 0 && (
-          <div className="relative flex justify-center p-6 overflow-hidden">
-            <FloatingIcons />
-            <div className="max-w-5xl w-full">
-              <SpeakingEventsSection aboutMe={aboutMe} />
+          {/* Extracurriculars */}
+          {aboutMe.extracurriculars?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <ExtracurricularsSection aboutMe={aboutMe} />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
-        {/* Open Source Contributions */}
-        {aboutMe.openSource?.length > 0 && (
-          <div className="relative flex justify-center p-6 overflow-hidden">
-            <FloatingIcons />
-            <div className="max-w-5xl w-full">
-              <OpenSourceContributionsSection aboutMe={aboutMe} />
+          {/* Publications */}
+          {aboutMe.publications?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <PublicationsSection aboutMe={aboutMe} />
+              </div>
             </div>
-          </div>
-        )}
-      </main>
+          )}
+
+          {/* Volunteering */}
+          {aboutMe.volunteering?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <VolunteeringSection aboutMe={aboutMe} />
+              </div>
+            </div>
+          )}
+
+          {/* Awards */}
+          {aboutMe.awards?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <AwardsSction aboutMe={aboutMe} />
+              </div>
+            </div>
+          )}
+
+          {/* Speaking Events */}
+          {aboutMe.speakingEvents?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <SpeakingEventsSection aboutMe={aboutMe} />
+              </div>
+            </div>
+          )}
+
+          {/* Open Source Contributions */}
+          {aboutMe.openSource?.length > 0 && (
+            <div className="relative flex justify-center p-6 overflow-hidden">
+              <FloatingIcons />
+              <div className="max-w-5xl w-full">
+                <OpenSourceContributionsSection aboutMe={aboutMe} />
+              </div>
+            </div>
+          )}
+        </main>
+      </PageTransition>
     </>
   );
 }

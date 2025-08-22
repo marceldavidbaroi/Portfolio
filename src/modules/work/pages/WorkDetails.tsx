@@ -8,6 +8,7 @@ import ProjectNotFound from "../components/ProjectNotFound";
 import type { PersonalProject } from "../../../types/PersonalProjectDetails";
 import type { CompanyProject } from "../../../types/CompanyProjectDetails";
 import type { ThesisDetails } from "../../../types/ResearchDetails";
+import PageTransition from "../../common/components/PageTransition";
 
 const WorkDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -19,11 +20,29 @@ const WorkDetail: React.FC = () => {
 
   // Use project?.type check
   if (project?.type === "company") {
-    return <CompanyProjectDetails project={project as CompanyProject} />;
+    return (
+      <>
+        <PageTransition>
+          <CompanyProjectDetails project={project as CompanyProject} />
+        </PageTransition>
+      </>
+    );
   } else if (project?.type === "personal") {
-    return <PersonalProjectDetails project={project as PersonalProject} />;
+    return (
+      <>
+        <PageTransition>
+          <PersonalProjectDetails project={project as PersonalProject} />
+        </PageTransition>
+      </>
+    );
   } else if (project?.type === "research") {
-    return <ResearchDetailsPage thesis={project as ThesisDetails} />;
+    return (
+      <>
+        <PageTransition>
+          <ResearchDetailsPage thesis={project as ThesisDetails} />
+        </PageTransition>
+      </>
+    );
   }
 };
 
