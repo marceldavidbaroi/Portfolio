@@ -40,10 +40,15 @@ const AboutMeSection: React.FC<AboutMeSectionProps> = ({
       <div className="flex flex-col md:flex-row gap-8 items-center">
         {/* Left Column - Text Details */}
         <div className="flex-1 space-y-4 text-[var(--color-text-dark)] font-semibold">
-          <h1 className="text-4xl font-extrabold">{aboutMe.name}</h1>
-          <p className="text-xl text-[var(--color-text-dark)]">
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight relative group">
+            {aboutMe.name}
+            <span className="absolute bottom-0 left-0 w-0 h-1 bg-[var(--color-accent-2)] transition-all duration-500 group-hover:w-full rounded"></span>
+          </h1>
+
+          <p className="text-xl sm:text-2xl text-[var(--color-text-dark)] font-medium">
             {aboutMe.currentPosition}
           </p>
+
           <p className="text-base font-normal leading-relaxed">
             {aboutMe.brief}
           </p>
@@ -71,7 +76,7 @@ const AboutMeSection: React.FC<AboutMeSectionProps> = ({
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[var(--color-accent-1)] hover:underline transition"
+                  className="hover:text-[var(--color-accent-1)] hover:underline transition-colors duration-300"
                 >
                   {label}
                 </a>
@@ -83,14 +88,13 @@ const AboutMeSection: React.FC<AboutMeSectionProps> = ({
           <div className="mt-4 flex flex-wrap gap-4">
             {aboutMe.profiles?.map(({ platform, url }) => {
               const iconKey = platform.toLowerCase();
-
               return (
                 <a
                   key={platform}
                   href={url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 border border-[var(--color-text-soft)] rounded-md px-4 py-2 text-[var(--color-text-soft)] font-semibold hover:bg-[var(--color-text-soft)] hover:text-white transition"
+                  className="inline-flex items-center gap-2 border border-[var(--color-text-soft)] rounded-md px-4 py-2 text-[var(--color-text-soft)] font-semibold hover:bg-[var(--color-accent-2)] hover:text-white transition-all duration-300"
                 >
                   <FontAwesomeIcon icon={iconMap[iconKey]} />
                   {platform}
@@ -101,7 +105,7 @@ const AboutMeSection: React.FC<AboutMeSectionProps> = ({
         </div>
 
         {/* Right Column - Profile Image */}
-        <div className="flex-shrink-0 w-48 h-48 rounded-full overflow-hidden shadow-lg">
+        <div className="flex-shrink-0 w-48 h-48 md:w-60 md:h-60 rounded-full overflow-hidden shadow-lg transition-transform duration-500 hover:scale-105">
           <img
             src={aboutMe.profileImage}
             alt={`${aboutMe.name} profile`}

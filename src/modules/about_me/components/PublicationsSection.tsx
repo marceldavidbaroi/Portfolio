@@ -1,6 +1,5 @@
 import React from "react";
-
-import type { AboutMe } from "../../../types/AboutMe"; // adjust path as needed
+import type { AboutMe } from "../../../types/AboutMe";
 
 interface PublicationsSectionProps {
   aboutMe: AboutMe;
@@ -10,36 +9,40 @@ const PublicationsSection: React.FC<PublicationsSectionProps> = ({
   aboutMe,
 }) => {
   return (
-    <section
-      className="rounded-xl p-6 space-y-4 mt-8 transition-transform duration-300 hover:shadow-xl hover:scale-[1.02]"
-      style={{ backgroundColor: "var(--color-bg)" }}
-    >
-      <h2 className="text-3xl font-bold  border-[var(--color-text-dark)] text-[var(--color-text-dark)] pb-2">
+    <section className="space-y-6 mt-8">
+      <h2 className="text-3xl font-bold flex items-center gap-3 text-[var(--color-accent-2)] border-b-2 border-[var(--color-accent-2)] pb-2">
         Publications
       </h2>
-      <ul className="space-y-4 text-[var(--color-text-dark)]">
+
+      <div className="grid md:grid-cols-2 gap-6">
         {aboutMe.publications.map(
           ({ title, publisher, date, link, summary }, idx) => (
-            <li
+            <a
               key={idx}
-              className="p-4 border border-gray-300 rounded-lg hover:shadow-md"
+              href={link}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`block p-6 rounded-xl shadow-md transform transition duration-300 hover:scale-[1.02] hover:shadow-lg
+              ${
+                idx % 2 === 0
+                  ? "bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-light)]"
+                  : "bg-[var(--color-bg)] dark:bg-[var(--color-bg)]"
+              }`}
+              style={{ willChange: "transform, box-shadow" }}
             >
-              <a
-                href={link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-semibold text-lg text-[var(--color-accent-1)] hover:underline"
-              >
+              <h3 className="text-xl font-semibold mb-2 text-[var(--color-accent-1)]">
                 {title}
-              </a>
-              <p className="text-sm italic">
+              </h3>
+              <p className="text-sm italic mb-2 text-[var(--color-text-soft)]">
                 {publisher} — {new Date(date).toLocaleDateString()}
               </p>
-              <p className="mt-1">{summary}</p>
-            </li>
+              <p className="text-[var(--color-text-dark)] dark:text-[var(--color-text-soft)]">
+                {summary}
+              </p>
+            </a>
           )
         )}
-      </ul>
+      </div>
     </section>
   );
 };

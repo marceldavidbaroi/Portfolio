@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBriefcase } from "@fortawesome/free-solid-svg-icons"; // example icon
+import { faBriefcase } from "@fortawesome/free-solid-svg-icons";
+import { motion, AnimatePresence } from "framer-motion";
 import type { AboutMe } from "../../../types/AboutMe";
 
 interface WorkExperienceSectionProps {
@@ -15,28 +16,31 @@ const WorkExperienceSection: React.FC<WorkExperienceSectionProps> = ({
   );
 
   return (
-    <section
-      className="rounded-xl transition-transform duration-300 hover:shadow-xl hover:scale-[1.02] border-[var(--color-accent-1)] p-6 space-y-8"
-      style={{ backgroundColor: "var(--color-bg)" }}
-    >
-      <h2 className="text-3xl font-bold flex items-center gap-3 text-[var(--color-text-dark)]  border-[var(--color-text-dark)] pb-2">
-        <FontAwesomeIcon icon={faBriefcase} />
-        Work Experience
+    <section className="space-y-8 mt-8">
+      <h2 className="text-3xl font-bold flex items-center gap-3 text-[var(--color-accent-1)] border-b border-[var(--color-accent-2)] pb-2">
+        <FontAwesomeIcon icon={faBriefcase} /> Work Experience
       </h2>
 
       {aboutMe.workExperience.map((work, i) => {
         const isExpanded = expandedWorkIndex === i;
-        const roleText =
-          work.position ??
-          (work.responsibilities.length > 0 ? work.responsibilities[0] : "N/A");
+        const roleText = work.position ?? work.responsibilities[0] ?? "N/A";
+
+        const gradientBg =
+          i % 2 === 0
+            ? "bg-gradient-to-r from-[var(--color-accent-1)] to-[var(--color-accent-3)]"
+            : "bg-gradient-to-r from-[var(--color-accent-3)] to-[var(--color-accent-1)]";
 
         return (
-          <article
+          <motion.article
             key={i}
-            className="border-b border-gray-200 dark:border-gray-700 rounded-lg p-5 shadow-sm cursor-pointer"
+            className={`rounded-3xl p-6 shadow-lg cursor-pointer transform transition-all duration-300 hover:scale-[1.02]`}
+            style={{ backgroundColor: "var(--color-bg-light)" }}
             onClick={() => setExpandedWorkIndex(isExpanded ? null : i)}
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5, delay: i * 0.1 }}
           >
-            <div className="flex justify-between items-center mb-1">
+            <div className="flex justify-between items-center mb-2">
               <h3 className="text-xl font-semibold text-[var(--color-accent-2)]">
                 {work.position}
               </h3>
@@ -60,93 +64,91 @@ const WorkExperienceSection: React.FC<WorkExperienceSectionProps> = ({
               {work.workPeriod.end ?? "Present"} — {work.location ?? "N/A"}
             </p>
 
-            {!isExpanded && (
-              <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
-                <p className="text-[var(--color-text-dark)] dark:text-[var(--color-text-soft)]">
-                  <strong>Role:</strong> {roleText}
-                </p>
-
-                <div className="flex flex-wrap gap-2 max-w-xs">
-                  {work.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[var(--color-bg)] text-sm bg-[var(--color-text-soft)] border border-[var(--color-text-soft)] rounded px-2 py-1"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            <div
-              className={`mt-4 space-y-6 text-[var(--color-text-dark)] dark:text-[var(--color-text-soft)] transition-[max-height,opacity] duration-500 ease-in-out overflow-hidden ${
-                isExpanded
-                  ? "max-h-[1000px] opacity-100 pointer-events-auto"
-                  : "max-h-0 opacity-0 pointer-events-none"
-              }`}
-            >
-              <div className="flex flex-col sm:flex-row sm:justify-between gap-6">
-                <div className="sm:w-1/2">
-                  <h4 className="font-semibold mb-2">Projects</h4>
-                  <ul className="list-disc list-inside">
-                    {work.projectsWorkedOn.length > 0 ? (
-                      work.projectsWorkedOn.map((p, idx) => (
-                        <li key={idx}>
-                          {p.link ? (
-                            <a
-                              href={p.link}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="text-[var(--color-text-soft)] hover:underline underline"
-                            >
-                              {p.name}
-                            </a>
-                          ) : (
-                            p.name
-                          )}
-                        </li>
-                      ))
-                    ) : (
-                      <li>N/A</li>
-                    )}
-                  </ul>
-                </div>
-
-                <div className="sm:w-1/2">
-                  <h4 className="font-semibold mb-2">Responsibilities</h4>
-                  <ul className="list-disc list-inside">
-                    {work.responsibilities.map((r, idx) => (
-                      <li key={idx}>{r}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-semibold mb-2">Tech Stack</h4>
-                <div className="flex flex-wrap gap-2">
-                  {work.techStack.map((tech, idx) => (
-                    <span
-                      key={idx}
-                      className="text-[var(--color-bg)] text-sm bg-[var(--color-text-soft)] border border-[var(--color-text-soft)] rounded px-2 py-1"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="font-semibold mb-2">Skills Gained</h4>
-                <ul className="list-disc list-inside">
-                  {work.skillsGained.map((skill, idx) => (
-                    <li key={idx}>{skill}</li>
-                  ))}
-                </ul>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-4">
+              <p className="text-[var(--color-text-dark)] dark:text-[var(--color-text-soft)]">
+                <strong>Role:</strong> {roleText}
+              </p>
+              <div className="text-[var(--color-bg)] dark:text-[var(--color-bg)] text-sm rounded px-2 py-1 border border-[var(--color-text-soft)] dark:border-[var(--color-accent-1)] bg-[var(--color-text-soft)] dark:bg-[var(--color-accent-1)]">
+                {work.techStack.map((tech, idx) => (
+                  <motion.span
+                    key={idx}
+                    className="text-[var(--color-bg)] text-sm rounded px-2 py-1 "
+                    whileHover={{
+                      scale: 1.1,
+                      backgroundColor: "var(--color-accent-1)",
+                    }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    {tech}
+                  </motion.span>
+                ))}
               </div>
             </div>
-          </article>
+
+            <AnimatePresence initial={false}>
+              {isExpanded && (
+                <motion.div
+                  className="space-y-6 text-[var(--color-text-dark)] dark:text-[var(--color-text-soft)]"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className="flex flex-col sm:flex-row sm:justify-between gap-6">
+                    <div className="sm:w-1/2">
+                      <h4 className="font-semibold mb-2 text-[var(--color-accent-1)]">
+                        Projects
+                      </h4>
+                      <ul className="list-disc list-inside">
+                        {work.projectsWorkedOn.length > 0 ? (
+                          work.projectsWorkedOn.map((p, idx) => (
+                            <li key={idx}>
+                              {p.link ? (
+                                <a
+                                  href={p.link}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="text-[var(--color-accent-2)] hover:underline"
+                                >
+                                  {p.name}
+                                </a>
+                              ) : (
+                                p.name
+                              )}
+                            </li>
+                          ))
+                        ) : (
+                          <li>N/A</li>
+                        )}
+                      </ul>
+                    </div>
+
+                    <div className="sm:w-1/2">
+                      <h4 className="font-semibold mb-2 text-[var(--color-accent-1)]">
+                        Responsibilities
+                      </h4>
+                      <ul className="list-disc list-inside">
+                        {work.responsibilities.map((r, idx) => (
+                          <li key={idx}>{r}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div>
+                    <h4 className="font-semibold mb-2 text-[var(--color-accent-1)]">
+                      Skills Gained
+                    </h4>
+                    <ul className="list-disc list-inside">
+                      {work.skillsGained.map((skill, idx) => (
+                        <li key={idx}>{skill}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </motion.article>
         );
       })}
     </section>
