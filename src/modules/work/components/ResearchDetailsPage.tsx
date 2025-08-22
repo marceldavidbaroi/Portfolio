@@ -23,43 +23,42 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Helper function to convert a YouTube link to embeddable URL
-  function convertYoutubeUrlToEmbed(url: string): string {
+  const convertYoutubeUrlToEmbed = (url: string) => {
     const regExp =
       /^.*(youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=|watch\?.+&v=)([^#&?]*).*/;
     const match = url.match(regExp);
     const videoId = match && match[2].length === 11 ? match[2] : null;
-    return videoId ? `https://www.youtube.com/embed/${videoId}` : url; // fallback to original if no match
-  }
+    return videoId ? `https://www.youtube.com/embed/${videoId}` : url;
+  };
 
   return (
     <>
       {/* Top Banner */}
       <div
         className={`fixed top-0 left-0 w-full h-screen z-40 flex flex-col justify-center items-center transition-all duration-700 ease-in-out overflow-y-auto
-          ${
-            scrolled
-              ? "opacity-0 scale-95 -translate-y-10 pointer-events-none"
-              : "opacity-100 scale-100"
-          }
-        `}
-        style={{
-          backgroundColor: "var(--color-bg)",
-          color: "var(--color-text-dark)",
-        }}
+    ${
+      scrolled
+        ? "opacity-0 scale-95 -translate-y-10 pointer-events-none"
+        : "opacity-100 scale-100"
+    }
+  `}
+        style={{ backgroundColor: "var(--color-bg)" }}
       >
-        <h1 className="text-5xl sm:text-5xl md:text-8xl lg:text-9xl xl:text-9xl font-extrabold tracking-wide text-center px-6">
+        <h1
+          className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-7xl font-extrabold tracking-wide text-center px-6 font-heading
+    bg-gradient-to-r from-[var(--color-accent-1)] via-[var(--color-accent-3)] to-[var(--color-accent-5)]
+    bg-clip-text text-transparent
+  "
+        >
           {thesis.title}
         </h1>
         {thesis.subtitle && (
-          <p className="mt-4 text-xl text-[var(--color-text-soft)] max-w-3xl text-center px-4">
+          <p className="mt-4 text-xl text-[var(--color-text-soft)] max-w-3xl text-center px-4 font-subtitle">
             {thesis.subtitle}
           </p>
         )}
@@ -81,7 +80,7 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
             thesis.pdfUrl) && (
             <FontAwesomeIcon
               icon={faLink}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+              className="w-6 h-6 text-[var(--color-text-soft)] flex-shrink-0"
             />
           )}
           {thesis.github && (
@@ -89,7 +88,7 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
               href={thesis.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline hover:text-[var(--color-accent-2)] dark:hover:text-[var(--color-accent-1)] transition-colors"
+              className="hover:underline hover:text-[var(--color-accent-2)] transition-colors"
             >
               GitHub Repo
             </a>
@@ -99,20 +98,20 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
               href={thesis.thesisDocumentUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:underline hover:text-[var(--color-accent-2)] dark:hover:text-[var(--color-accent-1)] transition-colors"
+              className="hover:underline hover:text-[var(--color-accent-2)] transition-colors"
             >
               Thesis Document
             </a>
           )}
         </section>
 
-        {/* Presentation Video Preview */}
+        {/* Presentation Video */}
         {thesis.presentationVideoUrl && (
           <section className="mt-6">
-            <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-2 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
               <FontAwesomeIcon
                 icon={faImage}
-                className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
               />
               Presentation Video
             </h3>
@@ -128,13 +127,13 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
           </section>
         )}
 
-        {/* PDF Preview and Download */}
+        {/* PDF */}
         {thesis.pdfUrl && (
           <section className="mt-6">
-            <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-2 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
               <FontAwesomeIcon
                 icon={faBookOpen}
-                className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
               />
               PDF Preview & Download
             </h3>
@@ -158,9 +157,9 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
         )}
 
         {/* Basic Info */}
-        <section className="border-b border-[var(--color-text-soft)] pb-4 space-y-2">
-          <h2 className="text-3xl font-bold">{thesis.title}</h2>
-          <p className="text-lg font-medium text-[var(--color-text-soft)]">
+        <section className="border-b-2 border-[var(--color-text-soft)] pb-4 space-y-2 p-4 bg-glass">
+          <h2 className="text-3xl font-bold font-heading">{thesis.title}</h2>
+          <p className="text-lg font-medium text-[var(--color-text-soft)] font-body">
             {thesis.shortDescription}
           </p>
           <div className="flex flex-wrap gap-2 text-[var(--color-text-soft)] font-semibold">
@@ -174,11 +173,11 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
         </section>
 
         {/* Research Area & Keywords */}
-        <section className="border-b border-[var(--color-text-soft)] pb-6">
-          <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
+        <section className="border-b-2 border-[var(--color-text-soft)] pb-6 p-4 bg-glass">
+          <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-2 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2 text-[var(--color-accent-2)]">
             <FontAwesomeIcon
               icon={faCogs}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+              className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
             />
             Research Area & Keywords
           </h3>
@@ -189,7 +188,7 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
             {thesis.keywords.map((kw, idx) => (
               <span
                 key={idx}
-                className="px-3 py-1 rounded-full bg-gray-200 dark:bg-zinc-800 text-[var(--color-text-dark)] dark:text-[var(--color-accent-1)] font-semibold cursor-default"
+                className="px-3 py-1 rounded-full text-white font-semibold cursor-default bg-gradient-to-r from-[var(--color-accent-1)] via-[var(--color-accent-3)] to-[var(--color-accent-5)] shadow-sm hover:scale-105 transform transition"
               >
                 {kw}
               </span>
@@ -199,11 +198,11 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
 
         {/* Advisors */}
         {thesis.advisors.length > 0 && (
-          <section>
-            <h3 className="text-2xl font-semibold mb-4 flex items-center border-b border-[var(--color-text-soft)] pb-2">
+          <section className="p-4 bg-glass rounded-lg shadow-md">
+            <h3 className=" text-2xl text-[var(--color-accent-2)]  font-semibold mb-4 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
               <FontAwesomeIcon
                 icon={faUserGraduate}
-                className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
               />
               Advisors
             </h3>
@@ -211,7 +210,7 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
               {thesis.advisors.map((adv, idx) => (
                 <li
                   key={idx}
-                  className="border border-[var(--color-text-soft)] rounded p-3"
+                  className=" border-[var(--color-text-soft)] rounded p-3 bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-light)]"
                 >
                   <p>
                     <strong>{adv.name}</strong> ({adv.role})
@@ -225,12 +224,12 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
         )}
 
         {/* Contributors */}
-        {thesis.contributors && thesis.contributors.length > 0 && (
-          <section>
-            <h3 className="text-2xl font-semibold mb-4 flex items-center border-b border-[var(--color-text-soft)] pb-2">
+        {thesis.contributors?.length > 0 && (
+          <section className="p-4 bg-glass rounded-lg shadow-md">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-4 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
               <FontAwesomeIcon
                 icon={faUsers}
-                className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
               />
               Contributors
             </h3>
@@ -238,16 +237,15 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
               {thesis.contributors.map((contrib, idx) => (
                 <li
                   key={idx}
-                  className="border border-[var(--color-text-soft)] rounded p-4"
+                  className=" border-[var(--color-text-soft)] rounded p-4 bg-[var(--color-bg-light)] dark:bg-[var(--color-bg-light)]"
                 >
                   <p className="font-semibold">{contrib.description}</p>
-                  {contrib.technologiesUsed &&
-                    contrib.technologiesUsed.length > 0 && (
-                      <p>
-                        <strong>Technologies Used:</strong>{" "}
-                        {contrib.technologiesUsed.join(", ")}
-                      </p>
-                    )}
+                  {contrib.technologiesUsed?.length > 0 && (
+                    <p>
+                      <strong>Technologies Used:</strong>{" "}
+                      {contrib.technologiesUsed.join(", ")}
+                    </p>
+                  )}
                   {contrib.significance && (
                     <p>
                       <strong>Significance:</strong> {contrib.significance}
@@ -259,135 +257,86 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
           </section>
         )}
 
-        {/* Abstract */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faClipboardList}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Abstract
-          </h3>
-          <p className="text-[var(--color-text-soft)] leading-relaxed">
-            {thesis.abstract}
-          </p>
-        </section>
-
-        {/* Methodology */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faClipboardList}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Methodology
-          </h3>
-          <p className="text-[var(--color-text-soft)] leading-relaxed">
-            {thesis.methodology}
-          </p>
-        </section>
-
-        {/* Results Summary */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faCheckCircle}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Results Summary
-          </h3>
-          <p className="text-[var(--color-text-soft)] leading-relaxed">
-            {thesis.resultsSummary}
-          </p>
-        </section>
-
-        {/* Conclusion */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-2 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faBookOpen}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Conclusion
-          </h3>
-          <p className="text-[var(--color-text-soft)] leading-relaxed">
-            {thesis.conclusion}
-          </p>
-        </section>
-
-        {/* Challenges Faced */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-4 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faExclamationTriangle}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Challenges Faced
-          </h3>
-          {thesis.challengesFaced.length > 0 ? (
-            <ul className="list-disc list-inside text-[var(--color-text-soft)] space-y-2">
-              {thesis.challengesFaced.map((c, idx) => (
-                <li key={idx}>{c}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-[var(--color-text-soft)] italic">
-              No challenges listed.
+        {/* Abstract, Methodology, Results, Conclusion, Challenges, Lessons, Skills */}
+        {[
+          {
+            title: "Abstract",
+            content: thesis.abstract,
+            icon: faClipboardList,
+          },
+          {
+            title: "Methodology",
+            content: thesis.methodology,
+            icon: faClipboardList,
+          },
+          {
+            title: "Results Summary",
+            content: thesis.resultsSummary,
+            icon: faCheckCircle,
+          },
+          { title: "Conclusion", content: thesis.conclusion, icon: faBookOpen },
+        ].map((section, idx) => (
+          <section key={idx} className="p-4 bg-glass rounded-lg shadow-md">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-2 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
+              <FontAwesomeIcon
+                icon={section.icon}
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
+              />
+              {section.title}
+            </h3>
+            <p className="text-[var(--color-text-soft)] leading-relaxed">
+              {section.content}
             </p>
-          )}
-        </section>
+          </section>
+        ))}
 
-        {/* Lessons Learned */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-4 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faLightbulb}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Lessons Learned
-          </h3>
-          {thesis.lessonsLearned.length > 0 ? (
-            <ul className="list-disc list-inside text-[var(--color-text-soft)] space-y-2">
-              {thesis.lessonsLearned.map((l, idx) => (
-                <li key={idx}>{l}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-[var(--color-text-soft)] italic">
-              No lessons listed.
-            </p>
-          )}
-        </section>
-
-        {/* Skills Gained */}
-        <section>
-          <h3 className="text-2xl font-semibold mb-4 flex items-center border-b border-[var(--color-text-soft)] pb-2">
-            <FontAwesomeIcon
-              icon={faStar}
-              className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
-            />
-            Skills Gained
-          </h3>
-          {thesis.skillsGained.length > 0 ? (
-            <ul className="list-disc list-inside text-[var(--color-text-soft)] space-y-2">
-              {thesis.skillsGained.map((s, idx) => (
-                <li key={idx}>{s}</li>
-              ))}
-            </ul>
-          ) : (
-            <p className="text-[var(--color-text-soft)] italic">
-              No skills listed.
-            </p>
-          )}
-        </section>
+        {/* Challenges, Lessons, Skills */}
+        {[
+          {
+            title: "Challenges Faced",
+            content: thesis.challengesFaced,
+            icon: faExclamationTriangle,
+          },
+          {
+            title: "Lessons Learned",
+            content: thesis.lessonsLearned,
+            icon: faLightbulb,
+          },
+          {
+            title: "Skills Gained",
+            content: thesis.skillsGained,
+            icon: faStar,
+          },
+        ].map((section, idx) => (
+          <section key={idx} className="p-4 bg-glass rounded-lg shadow-md">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-4 flex items-center border-b-2 border-[var(--color-accent-2)] pb-2">
+              <FontAwesomeIcon
+                icon={section.icon}
+                className="w-6 h-6 mr-2 text-[var(--color-accent-2)]"
+              />
+              {section.title}
+            </h3>
+            {section.content?.length > 0 ? (
+              <ul className="list-disc list-inside text-[var(--color-text-soft)] space-y-2">
+                {section.content.map((item, idx2) => (
+                  <li key={idx2}>{item}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-[var(--color-text-soft)] italic">
+                No {section.title.toLowerCase()} listed.
+              </p>
+            )}
+          </section>
+        ))}
 
         {/* Images */}
-        {thesis.images && thesis.images.length > 0 && (
-          <section>
-            <h3 className="text-2xl font-semibold mb-6 flex items-center pb-2">
+        {thesis.images?.length > 0 && (
+          <section className="p-4 bg-glass rounded-lg shadow-md">
+            <h3 className=" text-2xl text-[var(--color-accent-2)] font-semibold mb-6 flex items-center pb-2">
               <FontAwesomeIcon
                 icon={faImage}
-                className="w-6 h-6 mr-2 text-[var(--color-text-soft)] flex-shrink-0"
+                className="w-6 h-6 mr-2 text-[var(--color-text-soft)]"
               />
               Images
             </h3>
@@ -408,54 +357,39 @@ const ThesisDetailsComponent: React.FC<{ thesis: ThesisDetails }> = ({
         )}
       </div>
 
-      {/* Modal Image Preview */}
+      {/* Modal Image */}
       {modalImage && (
         <div
-          className="fixed inset-0 bg-black bg-opacity-90 flex justify-center items-center z-50 animate-fadeIn"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70 backdrop-blur-sm animate-fadeIn"
           onClick={() => setModalImage(null)}
           role="dialog"
           aria-modal="true"
         >
-          <img
-            src={modalImage}
-            alt="Preview"
-            className="max-w-full max-h-full rounded-lg shadow-lg"
-            onClick={(e) => e.stopPropagation()}
-          />
-          <button
-            className="absolute top-5 right-5 text-white text-4xl font-bold hover:text-red-500 transition-colors"
-            onClick={() => setModalImage(null)}
-            aria-label="Close image preview"
-          >
-            &times;
-          </button>
+          <div className="relative max-w-4xl w-full p-4">
+            <img
+              src={modalImage}
+              alt="Preview"
+              className="w-full h-auto rounded-xl shadow-2xl object-contain"
+              onClick={(e) => e.stopPropagation()}
+            />
+            <button
+              onClick={() => setModalImage(null)}
+              aria-label="Close image preview"
+              className="absolute top-2 right-2 text-white text-3xl p-2 rounded-full bg-black bg-opacity-50 hover:bg-opacity-75 transition"
+            >
+              &times;
+            </button>
+          </div>
         </div>
       )}
 
       <style>{`
-        @keyframes fadeIn {
-          from { opacity: 0; }
-          to { opacity: 1; }
-        }
-        .animate-fadeIn {
-          animation: fadeIn 0.2s ease forwards;
-        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .animate-fadeIn { animation: fadeIn 0.2s ease forwards; }
+
         /* Aspect ratio helper if not using Tailwind's aspect-ratio plugin */
-        .aspect-w-16 {
-          position: relative;
-          width: 100%;
-          padding-bottom: 56.25%; /* 16:9 */
-        }
-        .aspect-w-16 iframe {
-          position: absolute;
-          width: 100%;
-          height: 100%;
-          top: 0;
-          left: 0;
-          border: 0;
-          border-radius: 0.5rem;
-          box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
+        .aspect-w-16 { position: relative; width: 100%; padding-bottom: 56.25%; }
+        .aspect-w-16 iframe { position: absolute; width: 100%; height: 100%; top: 0; left: 0; border: 0; border-radius: 0.5rem; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
       `}</style>
     </>
   );
