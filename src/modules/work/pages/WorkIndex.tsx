@@ -96,13 +96,12 @@ const WorkIndex: React.FC = () => {
       })}
 
       <div className="flex flex-col md:flex-row h-screen">
-        {/* Left Bottom Glass Info Card */}
-        <div className="md:w-1/4 flex justify-start items-end px-4 pb-6 md:pb-12 relative z-10">
+        {/* Left Bottom Glass Info Card - only for md and above */}
+        <div className="hidden md:flex md:w-1/4 justify-start items-end px-4 pb-6 md:pb-12 relative z-10">
           <div className="bg-glass p-6 rounded-3xl shadow-xl w-full max-w-sm">
             <h1 className="text-2xl md:text-3xl font-heading font-bold mb-4">
               My Projects
             </h1>
-
             <div className="flex flex-wrap gap-2 mb-4">
               {["all", "personal", "company", "research"].map((type) => (
                 <button
@@ -118,7 +117,6 @@ const WorkIndex: React.FC = () => {
                 </button>
               ))}
             </div>
-
             <p className="text-sm text-[var(--color-text-soft)]">
               Explore my personal and professional projects, showcasing skills
               in full-stack development, design, and modern web tools.
@@ -128,6 +126,23 @@ const WorkIndex: React.FC = () => {
 
         {/* Right Column - Project List */}
         <div className="md:w-3/4 overflow-y-auto scrollbar-hide p-6 md:p-12 relative z-10">
+          {/* Filter buttons for small/medium screens - fixed on top */}
+          <div className="bg-glass flex justify-center flex-wrap gap-2 p-4 mt-10 sm:mt-0 fixed top-0 left-0 w-full z-50 md:hidden bg-[var(--color-bg-light)] shadow-lg rounded-b-xl">
+            {["all", "personal", "company", "research"].map((type) => (
+              <button
+                key={type}
+                onClick={() => handleTypeSelect(type)}
+                className={`px-3 py-1 rounded-full text-sm font-medium transition-all duration-300 capitalize ${
+                  selectedType === type
+                    ? "bg-gradient-to-r from-[var(--color-accent-1)] to-[var(--color-accent-5)] text-white shadow-md"
+                    : "bg-[var(--color-bg-light)] text-[var(--color-text-dark)] border border-[var(--color-text-soft)] hover:shadow-md hover:scale-105"
+                }`}
+              >
+                {type}
+              </button>
+            ))}
+          </div>
+
           <AnimatePresence mode="wait">
             <motion.div
               key={selectedType} // re-animate when filter changes

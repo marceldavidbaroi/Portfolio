@@ -71,7 +71,7 @@ const Layout: React.FC = () => {
     >
       {/* Sidebar */}
       <nav
-        className="fixed top-0 left-0 right-0 h-12 sm:h-screen sm:w-12 flex flex-row sm:flex-col items-center justify-between px-4 sm:py-4 z-50 rounded-xl"
+        className="fixed top-0 left-0 w-full h-12 sm:h-screen sm:w-12 flex flex-row sm:flex-col items-center justify-between px-4 sm:py-4 z-50 rounded-xl"
         style={{
           backgroundColor: "var(--glass-bg)",
           border: "1px solid var(--glass-border)",
