@@ -1,7 +1,5 @@
 import React, { useState, useEffect } from "react";
 import { Outlet, Link, useLocation, useNavigate } from "react-router-dom";
-
-// Font Awesome
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faHome } from "@fortawesome/free-solid-svg-icons";
 
@@ -40,16 +38,11 @@ const Layout: React.FC = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Dark mode effect
   useEffect(() => {
-    if (dark) {
-      document.documentElement.setAttribute("data-theme", "dark");
-    } else {
-      document.documentElement.removeAttribute("data-theme");
-    }
+    if (dark) document.documentElement.setAttribute("data-theme", "dark");
+    else document.documentElement.removeAttribute("data-theme");
   }, [dark]);
 
-  // Scroll to top when navigating to /home
   useEffect(() => {
     if (location.pathname === "/home") {
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -57,48 +50,35 @@ const Layout: React.FC = () => {
   }, [location.pathname]);
 
   const handleHomeClick = () => {
-    if (location.pathname !== "/home") {
-      navigate("/home");
-    } else {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+    if (location.pathname !== "/home") navigate("/home");
+    else window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   return (
-    <div
-      className="flex min-h-screen font-body font-normal overflow-x-hidden"
-      style={{ backgroundColor: "var(--color-bg)" }}
-    >
-      {/* Sidebar */}
-      <nav
-        className="fixed top-0 left-0 w-full h-12 sm:h-screen sm:w-12 flex flex-row sm:flex-col items-center justify-between px-4 sm:py-4 z-50 rounded-xl"
-        style={{
-          backgroundColor: "var(--glass-bg)",
-          border: "1px solid var(--glass-border)",
-          backdropFilter: "blur(12px)",
-        }}
-      >
-        {/* Home Logo */}
+    <div className="flex flex-col sm:flex-row min-h-screen font-body font-normal overflow-x-hidden bg-[var(--color-bg)] text-[var(--color-text-dark)] dark:text-[var(--color-text-dark)]">
+      {/* Sidebar / Top Nav */}
+      <nav className="fixed top-0 left-0 w-full sm:w-12 sm:h-screen flex flex-row sm:flex-col items-center justify-between px-4 py-2 sm:py-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] backdrop-blur-md z-50 rounded-b-xl sm:rounded-xl">
+        {/* Home Button */}
         <div className="flex items-center justify-center w-full sm:w-auto mb-2">
           <button
             onClick={handleHomeClick}
-            className="text-[var(--color-accent-1)] hover:text-[var(--color-accent-2)] transition-colors mb-5"
+            className="text-[var(--color-accent-1)] dark:text-[var(--color-accent-1)] hover:text-[var(--color-accent-2)] transition-colors"
             title="Home"
           >
             <FontAwesomeIcon icon={faHome} size="lg" />
           </button>
         </div>
 
-        {/* Divider */}
+        {/* Divider - only small screen */}
         <div className="block sm:hidden w-px h-6 bg-[var(--color-accent-2)] mx-2"></div>
 
         {/* Navigation */}
-        <div className="flex flex-row sm:flex-col items-center justify-center space-x-4 sm:space-x-0 sm:space-y-8 w-full sm:w-auto">
+        <div className="flex flex-row sm:flex-col items-center justify-center gap-4 sm:gap-8 w-full sm:w-auto mt-0 sm:mt-8">
           {["Work", "About", "Contact"].map((item) => (
             <Link
               key={item}
               to={`/${item.toLowerCase()}`}
-              className={`text-[var(--color-accent-1)] font-heading font-bold hover:text-[var(--color-accent-2)] transition-colors
+              className={`text-[var(--color-accent-1)] dark:text-[var(--color-accent-1)] font-heading font-bold hover:text-[var(--color-accent-2)] transition-colors
               ${
                 location.pathname === "/" + item.toLowerCase()
                   ? "underline decoration-[var(--color-accent-5)]"
@@ -111,15 +91,14 @@ const Layout: React.FC = () => {
           ))}
         </div>
 
-        {/* Bottom section */}
-        <div className="flex flex-row sm:flex-col items-center mt-auto space-x-4 sm:space-x-0 sm:space-y-4">
-          <div className="select-none text-[8px] sm:text-base whitespace-nowrap writing-vertical sm:rotate-270 text-soft">
+        {/* Bottom / Right section */}
+        <div className="flex flex-row sm:flex-col items-center mt-auto gap-4 sm:gap-4">
+          <div className="select-none text-[10px] sm:text-base whitespace-nowrap writing-vertical sm:rotate-270 text-soft dark:text-[var(--color-text-soft)]">
             © 2025
           </div>
-
           <button
             onClick={() => setDark(!dark)}
-            className="p-1 text-[var(--color-accent-1)] border border-[var(--color-accent-1)] rounded select-none hover:bg-[var(--color-accent-1)] hover:text-[var(--color-bg)] transition-colors duration-300"
+            className="p-1 border border-[var(--color-accent-1)] rounded hover:bg-[var(--color-accent-1)] hover:text-[var(--color-bg)] transition-colors duration-300"
             aria-label="Toggle dark mode"
             title="Toggle dark mode"
             type="button"
@@ -130,7 +109,7 @@ const Layout: React.FC = () => {
       </nav>
 
       {/* Main Content */}
-      <main className="flex-grow min-h-screen w-full sm:ml-0 md:ml-0 lg:ml-0 xl:ml-0 px-0 sm:px-0 md:px-0">
+      <main className="flex-grow w-full sm:ml-0 mt-12 sm:mt-0 px-4 sm:px-0">
         <Outlet />
       </main>
     </div>

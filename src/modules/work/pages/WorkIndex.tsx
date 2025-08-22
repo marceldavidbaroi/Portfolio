@@ -99,7 +99,7 @@ const WorkIndex: React.FC = () => {
         {/* Left Bottom Glass Info Card - only for md and above */}
         <div className="hidden md:flex md:w-1/4 justify-start items-end px-4 pb-6 md:pb-12 relative z-10">
           <div className="bg-glass p-6 rounded-3xl shadow-xl w-full max-w-sm">
-            <h1 className="text-2xl md:text-3xl font-heading font-bold mb-4">
+            <h1 className="text-2xl md:text-3xl font-heading font-bold mb-4 text-[var(--color-text-dark)] dark:text-[var(--color-text-dark)]">
               My Projects
             </h1>
             <div className="flex flex-wrap gap-2 mb-4">
