@@ -1,5 +1,6 @@
 import React, { useRef, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { allProjects } from "../../../data/projects/Index";
 import {
   FaCode,
   FaLaptopCode,
@@ -12,16 +13,10 @@ interface WorkSectionProps {
   iconBlur?: number;
 }
 
-const allProjects = [
-  { id: "p-001", title: "Windplan" },
-  { id: "p-002", title: "Uniflow" },
-  { id: "p-003", title: "Wanderlust" },
-  { id: "cp-001", title: "Brac Social" },
-  { id: "cp-002", title: "SuperCard" },
-  { id: "cp-003", title: "Penny Perfect" },
-  { id: "cp-004", title: "Klock-in" },
-  { id: "r-001", title: "Research Project" },
-];
+const allProjcetsTitle = Object.values(allProjects).map(({ id, title }) => ({
+  id,
+  title,
+}));
 
 const gradients = [
   "linear-gradient(135deg,#64b4ab,#cb4948)",
@@ -104,7 +99,7 @@ const WorkSection: React.FC<WorkSectionProps> = ({
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
-    handleScroll();
+    // handleScroll();
     container.addEventListener("scroll", handleScroll);
     window.addEventListener("resize", handleScroll);
     return () => {
@@ -152,13 +147,13 @@ const WorkSection: React.FC<WorkSectionProps> = ({
         className="flex-1 overflow-y-auto scrollbar-hide py-10 sm:py-14 md:py-20 mr-4 md:mr-9 rounded-3xl bg-[var(--color-bg-light)] shadow-lg shadow-gray-600/30"
         style={{ height: "60vh", paddingTop: "40vh", paddingBottom: "40vh" }}
       >
-        {allProjects.map((project, index) => {
+        {allProjcetsTitle.map((project, index) => {
           const gradient = gradients[index % gradients.length];
           const isFocused = focusedIndex === index;
 
           const fontSize = isFocused
-            ? "text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
-            : "text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl";
+            ? "text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
+            : "text-2xl sm:text-3xl md:text-4xl lg:text-5xl xl:text-6xl";
 
           return (
             <Link
