@@ -55,7 +55,7 @@ const Layout: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col sm:flex-row min-h-screen font-body font-normal overflow-x-hidden bg-[var(--color-bg)] text-[var(--color-text-dark)] dark:text-[var(--color-text-dark)]">
+    <div className="transition-colors duration-500 flex flex-col sm:flex-row min-h-screen font-body font-normal overflow-x-hidden bg-[var(--color-bg)] text-[var(--color-text-dark)] dark:text-[var(--color-text-dark)]">
       {/* Sidebar / Top Nav */}
       <nav className="fixed top-0 left-0 w-full sm:w-12 sm:h-screen flex flex-row sm:flex-col items-center justify-between px-4 py-2 sm:py-4 bg-[var(--glass-bg)] border border-[var(--glass-border)] backdrop-blur-md z-50 rounded-b-xl sm:rounded-xl">
         {/* Home Button */}
@@ -73,22 +73,38 @@ const Layout: React.FC = () => {
         <div className="block sm:hidden w-px h-6 bg-[var(--color-accent-2)] mx-2"></div>
 
         {/* Navigation */}
-        <div className="flex flex-row sm:flex-col items-center justify-center gap-4 sm:gap-8 w-full sm:w-auto mt-0 sm:mt-8">
-          {["Work", "About", "Contact"].map((item) => (
-            <Link
-              key={item}
-              to={`/${item.toLowerCase()}`}
-              className={`text-[var(--color-accent-1)] dark:text-[var(--color-accent-1)] font-heading font-bold hover:text-[var(--color-accent-2)] transition-colors
-              ${
-                location.pathname === "/" + item.toLowerCase()
-                  ? "underline decoration-[var(--color-accent-5)]"
-                  : ""
-              }
-              writing-vertical sm:rotate-270`}
-            >
-              {item}
-            </Link>
-          ))}
+        {/* Navigation */}
+        <div
+          className={`
+    flex flex-row sm:flex-col 
+    items-center justify-center 
+    gap-2 sm:gap-12 
+    w-full sm:w-auto mt-2 sm:mt-8
+  `}
+        >
+          {["Work", "About", "Contact"].map((item) => {
+            const isActive = location.pathname === "/" + item.toLowerCase();
+            return (
+              <Link
+                key={item}
+                to={`/${item.toLowerCase()}`}
+                className={`
+          relative text-[var(--color-accent-1)] dark:text-[var(--color-accent-1)]
+          font-heading font-bold 
+          hover:text-[var(--color-accent-2)] transition-colors
+          py-1 px-2 flex items-center justify-center
+          ${
+            isActive
+              ? "line-through decoration-[var(--color-accent-2)] decoration-2"
+              : ""
+          }
+          text-sm sm:text-base sm:writing-vertical sm:rotate-270
+        `}
+              >
+                {item}
+              </Link>
+            );
+          })}
         </div>
 
         {/* Bottom / Right section */}

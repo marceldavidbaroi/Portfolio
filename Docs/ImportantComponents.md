@@ -1,0 +1,2 @@
+- src\modules\common\components\PageTransition.tsx: Adds a fade effect to pages as they load.
+- src\modules\about_me\components\FloatingIcons.tsx: Displays floating icons on the "About Me" page.
